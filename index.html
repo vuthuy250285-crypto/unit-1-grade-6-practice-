@@ -38,7 +38,7 @@
       font-family: 'Quicksand', sans-serif;
     }
     
-    /* Neobrutalism Styled Elements */
+    /* Thiết kế kiểu Neobrutalism UI */
     .neo-card {
       background: #FFFFFF;
       border: 4px solid #123B73;
@@ -109,7 +109,7 @@
       box-shadow: 1px 1px 0px 0px #123B73;
     }
 
-    /* Bounce animations */
+    /* Hiệu ứng nảy nhảy động vui nhộn */
     @keyframes mini-bounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-5px); }
@@ -121,11 +121,14 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brandGold selection:text-brandDarkBlue">
 
-  <!-- TOP HEADER NAV -->
+  <!-- Canvas hiển thị hiệu ứng Pháo hoa toàn màn hình khi trả lời đúng -->
+  <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-[100] hidden"></canvas>
+
+  <!-- THANH ĐIỀU HƯỚNG ĐẦU TRANG -->
   <header class="bg-brandDarkBlue text-white border-b-4 border-black px-4 py-4 md:px-8 sticky top-0 z-50 shadow-md">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       
-      <!-- App Title -->
+      <!-- Tiêu đề và biểu tượng WebApp -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="backToDashboard()">
         <span class="text-3xl md:text-4xl animate-mini">🎒</span>
         <div>
@@ -134,9 +137,9 @@
         </div>
       </div>
 
-      <!-- Gamification Stats Panel -->
+      <!-- Bảng số liệu và tiến trình Game hoá -->
       <div class="flex flex-wrap items-center gap-4 w-full md:w-auto justify-between md:justify-end">
-        <!-- Progress Segment -->
+        <!-- Thanh tiến trình hoàn thành các phần -->
         <div class="flex flex-col items-start min-w-[120px]">
           <div class="flex justify-between w-full text-xs font-black text-brandGold mb-1">
             <span>UNLOCKED SECTIONS</span>
@@ -147,7 +150,7 @@
           </div>
         </div>
 
-        <!-- Score counter -->
+        <!-- Ô hiển thị điểm số tích luỹ -->
         <div class="bg-[#0e2d59] border-2 border-brandGold px-4 py-1.5 rounded-2xl flex items-center gap-2">
           <span class="text-xl">⭐️</span>
           <div>
@@ -156,7 +159,7 @@
           </div>
         </div>
 
-        <!-- Badge Tier -->
+        <!-- Ô hiển thị danh hiệu / Huy hiệu đạt được -->
         <div id="header-badge-container" class="bg-brandOrange border-2 border-white px-3 py-1.5 rounded-2xl text-xs font-black text-white shadow-sm flex items-center gap-1">
           <span id="header-badge-emoji">🥉</span>
           <span id="header-badge-name">Beginner</span>
@@ -166,10 +169,10 @@
     </div>
   </header>
 
-  <!-- MAIN WRAPPER CONTAINER -->
+  <!-- VÙNG CHỨA NỘI DUNG CHÍNH -->
   <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-8 flex flex-col justify-start">
     
-    <!-- APP NOTIFICATION COMPONENT (Success / Failure Overlays) -->
+    <!-- BANNER PHẢN HỒI KHI TRẢ LỜI ĐÚNG / SAI (Modal thông báo) -->
     <div id="custom-alert" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
       <div class="bg-white border-4 border-brandDarkBlue rounded-[32px] p-6 max-w-md w-full shadow-[8px_8px_0px_0px_#123B73] text-center transform scale-95 transition-all duration-300">
         <div id="alert-emoji" class="text-6xl mb-4 animate-bounce">🎉</div>
@@ -181,7 +184,7 @@
       </div>
     </div>
 
-    <!-- MAIN DASHBOARD COMPONENT -->
+    <!-- KHÔNG GIAN BẢNG ĐIỀU KHIỂN CHÍNH (DASHBOARD) -->
     <div id="dashboard-view" class="block transition-opacity duration-300">
       <div class="text-center max-w-2xl mx-auto mb-8 mt-4">
         <h2 class="font-title text-3xl md:text-4xl text-brandDarkBlue font-black leading-tight">
@@ -192,16 +195,16 @@
         </p>
       </div>
 
-      <!-- Dashboard Sections Grid -->
+      <!-- Danh sách các Section bài học -->
       <div id="sections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Dynamically generated section cards go here -->
+        <!-- Các card được sinh động hóa từ JS -->
       </div>
     </div>
 
-    <!-- INTERACTIVE CLASSROOM / SECTION COMPONENT -->
+    <!-- KHÔNG GIAN TRÌNH DIỄN CÂU HỎI TƯƠNG TÁC (CLASSROOM VIEW) -->
     <div id="section-view" class="hidden transition-opacity duration-300">
       
-      <!-- Back button and Navigation Bar -->
+      <!-- Nút quay lại và thanh tiến trình cụ thể -->
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <button onclick="backToDashboard()" class="neo-btn-secondary px-5 py-2.5 flex items-center gap-2">
           ⬅️ Back to Map
@@ -214,7 +217,7 @@
         </div>
       </div>
 
-      <!-- Section Title & Bloom's Taxonomy Tabs -->
+      <!-- Tiêu đề Section & Các tab cấp độ tư duy Bloom -->
       <div class="bg-white border-4 border-brandDarkBlue rounded-[28px] p-6 shadow-[6px_6px_0px_0px_#123B73] mb-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -223,7 +226,7 @@
             <p id="active-section-desc" class="text-slate-500 text-xs md:text-sm font-bold mt-1">Special day, new friends and school uniforms.</p>
           </div>
           
-          <!-- Bloom's levels markers -->
+          <!-- Các thẻ cấp độ tư duy -->
           <div class="grid grid-cols-3 gap-2 bg-brandCream p-1.5 border-4 border-brandDarkBlue rounded-2xl w-full md:w-auto">
             <button id="bloom-btn-1" onclick="switchLevel(1)" class="px-3 py-2 rounded-xl text-xs font-black text-center transition-all duration-150 shadow border-2 border-brandDarkBlue bg-brandDarkBlue text-white">
               Lvl 1: Recognition
@@ -238,10 +241,10 @@
         </div>
       </div>
 
-      <!-- ACTIVE QUESTIONS CONTAINER (Duolingo Style Card) -->
+      <!-- KHUNG THỂ HIỆN CÂU HỎI LỚN (Duolingo Style Card) -->
       <div id="quiz-card" class="bg-white border-4 border-brandDarkBlue rounded-[32px] p-6 md:p-10 shadow-[8px_8px_0px_0px_#123B73] min-h-[420px] flex flex-col justify-between">
         
-        <!-- Progress index tracker inside a level -->
+        <!-- Chỉ số câu hỏi và loại câu hỏi -->
         <div class="flex items-center justify-between border-b-2 border-brandCream pb-4 mb-4">
           <div class="flex items-center gap-2">
             <span class="text-xs font-black uppercase text-brandDarkBlue px-2 py-1 bg-brandCream rounded-md" id="question-type-badge">
@@ -254,24 +257,22 @@
           </div>
         </div>
 
-        <!-- Question Text Prompt -->
+        <!-- Nội dung chính của câu hỏi -->
         <div class="my-6">
           <div id="quiz-question-title" class="font-title text-xl md:text-2xl text-brandDarkBlue text-center font-black leading-normal max-w-3xl mx-auto">
             Who is Vy's new friend at school?
           </div>
           
-          <!-- Visual cue or custom context block (Used for dialogue completions, readings or listenings) -->
+          <!-- Hộp gợi ý ngữ cảnh học tập -->
           <div id="quiz-context-block" class="hidden mt-4 bg-brandCream border-2 border-dashed border-brandDarkBlue rounded-2xl p-4 max-w-2xl mx-auto text-sm text-brandDarkBlue/80 font-bold text-center">
             Context: Hi Duy, this is Phong.
           </div>
         </div>
 
-        <!-- Interactive Question Elements Wrapper -->
-        <div id="quiz-inputs-wrapper" class="my-6">
-          <!-- Dynamic templates (MCQ, True-False, Ordering, Fill input) loaded here -->
-        </div>
+        <!-- Nơi kết xuất các định dạng nhập tương tác (MCQ, Fill, Categorize, Order...) -->
+        <div id="quiz-inputs-wrapper" class="my-6"></div>
 
-        <!-- Control Action Footer -->
+        <!-- Chân thẻ câu hỏi chứa nút xác nhận đáp án -->
         <div class="border-t-2 border-brandCream pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-2 text-slate-400 font-bold text-sm">
             <span class="text-xl">💡</span>
@@ -288,7 +289,7 @@
 
   </main>
 
-  <!-- STATS FOOTER -->
+  <!-- CHÂN TRANG VÀ THIẾT LẬP LẠI TIẾN TRÌNH -->
   <footer class="bg-brandDarkBlue text-white/60 border-t-4 border-black text-center py-6 text-sm font-bold">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
       <p>© 2026 Interactive Grade 6 Learning Hub. Built for active engagement and gamified learning.</p>
@@ -715,7 +716,7 @@
 
     // =========================================================================
     // 2. AUDIO SYNTHESIZER SYSTEM (Web Audio API)
-    // Dynamic interactive sounds - No external asset load errors!
+    // Hệ thống âm thanh phản hồi sinh động không cần tệp bên ngoài
     // =========================================================================
     let audioCtx = null;
 
@@ -738,16 +739,51 @@
         const now = audioCtx.currentTime;
 
         if (type === 'correct') {
-          // Playful high double-ding
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          gainNode.gain.setValueAtTime(0.15, now);
-          osc.start(now);
-          osc.frequency.setValueAtTime(659.25, now + 0.1, now + 0.1); // E5
-          gainNode.gain.setValueAtTime(0.15, now + 0.1);
-          osc.stop(now + 0.25);
+          // ÂM THANH BIỂU DƯƠNG: Hợp âm rực rỡ vui sướng tăng dần + Hiệu ứng tiếng rào rào hân hoan
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 (Hợp âm Đô trưởng sáng chói)
+          notes.forEach((freq, idx) => {
+            const individualOsc = audioCtx.createOscillator();
+            const individualGain = audioCtx.createGain();
+            individualOsc.connect(individualGain);
+            individualGain.connect(audioCtx.destination);
+            
+            individualOsc.type = 'triangle';
+            individualOsc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+            individualGain.gain.setValueAtTime(0.12, now + (idx * 0.08));
+            individualGain.gain.exponentialRampToValueAtTime(0.005, now + (idx * 0.08) + 0.45);
+            
+            individualOsc.start(now + (idx * 0.08));
+            individualOsc.stop(now + (idx * 0.08) + 0.5);
+          });
+          
+          // Tạo một chút tạp âm sột soạt nhẹ mô phỏng tràng pháo tay/tiếng cười
+          try {
+            const bufferSize = audioCtx.sampleRate * 0.6; 
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const noiseFilter = audioCtx.createBiquadFilter();
+            noiseFilter.type = 'bandpass';
+            noiseFilter.frequency.value = 1200;
+            
+            const noiseGain = audioCtx.createGain();
+            noiseGain.gain.setValueAtTime(0.03, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+            
+            noise.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(audioCtx.destination);
+            noise.start(now);
+            noise.stop(now + 0.55);
+          } catch (e) {
+            // Bỏ qua nếu trình duyệt chặn tạo buffer âm thanh động
+          }
         } else if (type === 'incorrect') {
-          // Low-toned brief buzz
+          // Âm thanh trầm buồn khi trả lời sai
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(150, now);
           gainNode.gain.setValueAtTime(0.1, now);
@@ -755,8 +791,8 @@
           osc.start(now);
           osc.stop(now + 0.3);
         } else if (type === 'levelUp') {
-          // Energetic ascending fanfare
-          const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+          // Âm thanh vang dội chúc mừng hoàn thành chặng học tập
+          const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50]; 
           notes.forEach((freq, idx) => {
             const individualOsc = audioCtx.createOscillator();
             const individualGain = audioCtx.createGain();
@@ -764,16 +800,116 @@
             individualGain.connect(audioCtx.destination);
             
             individualOsc.type = 'sine';
-            individualOsc.frequency.setValueAtTime(freq, now + (idx * 0.1));
-            individualGain.gain.setValueAtTime(0.12, now + (idx * 0.1));
-            individualGain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.1) + 0.25);
+            individualOsc.frequency.setValueAtTime(freq, now + (idx * 0.07));
+            individualGain.gain.setValueAtTime(0.1, now + (idx * 0.07));
+            individualGain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.07) + 0.3);
             
-            individualOsc.start(now + (idx * 0.1));
-            individualOsc.stop(now + (idx * 0.1) + 0.3);
+            individualOsc.start(now + (idx * 0.07));
+            individualOsc.stop(now + (idx * 0.07) + 0.35);
           });
         }
       } catch (err) {
-        console.warn("Audio Context could not start:", err);
+        console.warn("Hệ thống âm thanh chưa thể kích hoạt:", err);
+      }
+    }
+
+    // =========================================================================
+    // 2.1 HỆ THỐNG HIỆU ỨNG PHÁO HOA ĐỘNG (CANVAS ENGINE)
+    // Trình diễn pháo hoa bùng nổ chúc mừng khi học sinh trả lời chính xác
+    // =========================================================================
+    const canvas = document.getElementById('fireworks-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    // Lắng nghe sự kiện co dãn màn hình để điều chỉnh kích thước Canvas
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.radius = Math.random() * 3.5 + 1.5;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 7 + 4;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.012 + 0.012;
+        this.gravity = 0.09;
+      }
+      update() {
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        // Hiệu ứng phát sáng neon cho hạt pháo hoa
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createFirework(x, y) {
+      const colors = ['#F4A300', '#CC4E00', '#FFD700', '#FF4500', '#FF1493', '#00FFFF', '#32CD32', '#9400D3'];
+      const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 50; i++) {
+        particles.push(new Particle(x, y, chosenColor));
+      }
+    }
+
+    function triggerCelebration() {
+      canvas.classList.remove('hidden');
+      resizeCanvas();
+      cancelAnimationFrame(animationFrameId);
+      particles = [];
+      
+      const w = canvas.width;
+      const h = canvas.height;
+      
+      // Bắn đồng loạt 3 chùm pháo hoa ở các vị trí khác nhau
+      createFirework(w * 0.25, h * 0.4);
+      createFirework(w * 0.5, h * 0.3);
+      createFirework(w * 0.75, h * 0.4);
+      
+      // Bắn thêm các chùm pháo phụ tiếp nối sau một chút thời gian
+      setTimeout(() => createFirework(w * 0.35, h * 0.35), 250);
+      setTimeout(() => createFirework(w * 0.65, h * 0.35), 500);
+
+      animateFireworks();
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        } else {
+          p.draw();
+        }
+      }
+
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(animateFireworks);
+      } else {
+        canvas.classList.add('hidden');
       }
     }
 
@@ -783,19 +919,19 @@
     // =========================================================================
     let state = {
       score: 0,
-      completedSections: {}, // e.g., { "getting-started": true }
-      completedLevels: {}, // e.g., { "getting-started-lvl1": true }
+      completedSections: {}, // ví dụ: { "getting-started": true }
+      completedLevels: {}, // ví dụ: { "getting-started-lvl1": true }
       activeSectionId: null,
       activeLevel: 1,
       activeQuestionIdx: 0,
       
-      // Temporary question responses
+      // Các câu trả lời lưu tạm thời
       selectedAnswer: "",
       fillInAnswer: "",
       wordOrderSequence: [],
     };
 
-    // Load progress from Local Storage
+    // Tải tiến trình đã lưu trong trình duyệt
     function loadState() {
       const storedScore = localStorage.getItem('school_quest_score');
       const storedSecs = localStorage.getItem('school_quest_secs');
@@ -806,14 +942,14 @@
       if (storedLvls !== null) state.completedLevels = JSON.parse(storedLvls);
     }
 
-    // Save progress to Local Storage
+    // Lưu trữ tiến trình vào Local Storage
     function saveState() {
       localStorage.setItem('school_quest_score', state.score.toString());
       localStorage.setItem('school_quest_secs', JSON.stringify(state.completedSections));
       localStorage.setItem('school_quest_lvls', JSON.stringify(state.completedLevels));
     }
 
-    // Clear state
+    // Đặt lại dữ liệu học tập
     function resetLearningProgress() {
       if (confirm("Are you sure you want to reset all your progress, points, and unlock achievements?")) {
         localStorage.clear();
@@ -830,7 +966,7 @@
       }
     }
 
-    // Determine Rank Badge Based on current point count
+    // Đánh giá huy chương của người học dựa trên số điểm tích lũy
     function evaluateRankBadge() {
       const score = state.score;
       if (score >= 400) {
@@ -848,12 +984,10 @@
     // 4. UI RENDER ENGINE
     // =========================================================================
 
-    // Redraw and recalculate Top Navigation Elements
+    // Cập nhật lại các thông số trên thanh Header của ứng dụng
     function updateHeaderUI() {
-      // Score update
       document.getElementById('header-score').innerText = state.score;
 
-      // Unlocked count
       const totalCount = UNIT1_SECTIONS.length;
       const completedCount = Object.keys(state.completedSections).filter(k => state.completedSections[k]).length;
       document.getElementById('header-progress-text').innerText = `${completedCount}/${totalCount}`;
@@ -861,7 +995,6 @@
       const pct = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
       document.getElementById('header-progress-bar').style.width = `${pct}%`;
 
-      // Badge Tier UI
       const badge = evaluateRankBadge();
       const badgeContainer = document.getElementById('header-badge-container');
       document.getElementById('header-badge-emoji').innerText = badge.emoji;
@@ -869,7 +1002,7 @@
       badgeContainer.className = `border-2 px-3 py-1.5 rounded-2xl text-xs font-black text-white shadow-sm flex items-center gap-1 ${badge.bgClass}`;
     }
 
-    // Draw the main homepage grid containing Unit 1 section Cards
+    // Vẽ danh sách các thẻ Section trên trang chính
     function renderDashboard() {
       const grid = document.getElementById('sections-grid');
       grid.innerHTML = "";
@@ -877,7 +1010,6 @@
       UNIT1_SECTIONS.forEach(sec => {
         const isSecCompleted = !!state.completedSections[sec.id];
         
-        // Count how many levels are cleared in this section
         let levelsCompleted = 0;
         if (state.completedLevels[`${sec.id}-lvl1`]) levelsCompleted++;
         if (state.completedLevels[`${sec.id}-lvl2`]) levelsCompleted++;
@@ -900,7 +1032,6 @@
           </div>
 
           <div class="mt-8">
-            <!-- Level count tracking subbar -->
             <div class="flex justify-between items-center text-xs font-black mb-1 text-slate-400">
               <span class="uppercase tracking-wider">LEVEL PROGRESS</span>
               <span class="${levelsCompleted === 3 ? 'text-green-600' : 'text-brandDarkBlue'}">${levelsCompleted}/3 Levels</span>
@@ -919,14 +1050,13 @@
       });
     }
 
-    // Transition viewports: Dashboard <--> Play Area
+    // Vào làm bài của một Section cụ thể
     function startSection(sectionId) {
       initAudio();
       state.activeSectionId = sectionId;
       state.activeLevel = 1;
       state.activeQuestionIdx = 0;
 
-      // If Level 1 is already cleared but 2 isn't, jump to Level 2.
       if (state.completedLevels[`${sectionId}-lvl1`] && !state.completedLevels[`${sectionId}-lvl2`]) {
         state.activeLevel = 2;
       } else if (state.completedLevels[`${sectionId}-lvl1`] && state.completedLevels[`${sectionId}-lvl2`] && !state.completedLevels[`${sectionId}-lvl3`]) {
@@ -947,7 +1077,7 @@
       renderDashboard();
     }
 
-    // Draw active level indicators and current Quest Title information
+    // Cập nhật lại thông tin bài học và trạng thái mở khoá các cấp độ Bloom
     function updateSectionMetadataUI() {
       const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
       if (!sec) return;
@@ -955,26 +1085,22 @@
       document.getElementById('active-section-title').innerText = sec.title;
       document.getElementById('active-section-desc').innerText = sec.desc;
 
-      // Level Progress Bar Counter info
       let levelsCompleted = 0;
       if (state.completedLevels[`${sec.id}-lvl1`]) levelsCompleted++;
       if (state.completedLevels[`${sec.id}-lvl2`]) levelsCompleted++;
       if (state.completedLevels[`${sec.id}-lvl3`]) levelsCompleted++;
       document.getElementById('section-progress-fraction').innerText = `${levelsCompleted}/3 Levels`;
 
-      // Update level tabs classes active/locked state
       for (let i = 1; i <= 3; i++) {
         const btn = document.getElementById(`bloom-btn-${i}`);
         let classificationText = i === 1 ? "Lvl 1: Recognition" : i === 2 ? "Lvl 2: Understanding" : "Lvl 3: Application";
         btn.innerText = classificationText;
 
-        // Reset class list
         btn.className = "px-3 py-2 rounded-xl text-xs font-black text-center transition-all duration-150 border-2 ";
 
         if (state.activeLevel === i) {
           btn.className += "bg-brandDarkBlue text-white border-brandDarkBlue shadow shadow-brandDarkBlue";
         } else {
-          // Check if previous levels are done to allow jumping or viewing unlocked levels
           const canAccess = (i === 1) || state.completedLevels[`${sec.id}-lvl${i-1}`];
           if (canAccess) {
             btn.className += "border-brandDarkBlue bg-white text-brandDarkBlue hover:bg-brandCream cursor-pointer";
@@ -987,7 +1113,6 @@
       }
     }
 
-    // Toggle active level within the section
     function switchLevel(levelNum) {
       initAudio();
       state.activeLevel = levelNum;
@@ -996,12 +1121,11 @@
       renderCurrentQuestion();
     }
 
-    // Render Quest Question layout depending on curriculum types
+    // Kết xuất câu hỏi hiện tại lên giao diện
     function renderCurrentQuestion() {
       const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
       const levelQuestions = sec.levels[state.activeLevel] || [];
       
-      // Safety guard check
       if (levelQuestions.length === 0) {
         document.getElementById('quiz-inputs-wrapper').innerHTML = `
           <div class="text-center py-8">
@@ -1014,19 +1138,16 @@
         return;
       }
 
-      // Reset state answer containers
       state.selectedAnswer = "";
       state.fillInAnswer = "";
       state.wordOrderSequence = [];
 
-      // Render indices
       document.getElementById('current-question-index-txt').innerText = state.activeQuestionIdx + 1;
       document.getElementById('total-questions-count-txt').innerText = levelQuestions.length;
 
       const q = levelQuestions[state.activeQuestionIdx];
       document.getElementById('quiz-question-title').innerText = q.question;
 
-      // Handle Context rendering (if tip or extra instructions are available)
       const contextBlock = document.getElementById('quiz-context-block');
       if (q.tip) {
         contextBlock.classList.remove('hidden');
@@ -1036,20 +1157,17 @@
       }
 
       const inputsWrapper = document.getElementById('quiz-inputs-wrapper');
-      inputsWrapper.innerHTML = ""; // Clear existing templates
+      inputsWrapper.innerHTML = "";
 
-      // Render Submit button view
       document.getElementById('submit-answer-btn').style.display = "block";
       document.getElementById('submit-answer-btn').innerText = "Check Answer";
 
-      // Choose question interface depending on question template
       switch (q.type) {
         case "mcq":
         case "tf":
           document.getElementById('question-type-badge').innerText = q.type === "mcq" ? "Multiple Choice" : "True or False";
           document.getElementById('question-tip').innerText = "Pick the single correct choice from options below.";
           
-          // Generate beautiful multiple choices buttons grid
           const mcqGrid = document.createElement('div');
           mcqGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto";
           
@@ -1059,8 +1177,7 @@
             btn.id = `opt-${index}`;
             btn.onclick = () => selectMcqOption(opt, index, q.options.length);
             
-            // Generate visual letter badges
-            const letter = String.fromCharCode(65 + index); // A, B, C...
+            const letter = String.fromCharCode(65 + index);
             btn.innerHTML = `
               <span class="w-8 h-8 rounded-lg bg-brandCream border-2 border-brandDarkBlue flex items-center justify-center font-black text-brandDarkBlue text-sm">
                 ${letter}
@@ -1105,13 +1222,11 @@
           const cateDiv = document.createElement('div');
           cateDiv.className = "max-w-xl mx-auto flex flex-col items-center gap-6";
 
-          // Target Item box
           const targetBox = document.createElement('div');
           targetBox.className = "bg-brandGold border-4 border-brandDarkBlue px-8 py-5 rounded-2xl shadow-[4px_4px_0px_0px_#123B73] font-black text-2xl text-brandDarkBlue tracking-wider animate-mini";
           targetBox.innerText = q.item;
           cateDiv.appendChild(targetBox);
 
-          // Group selector buttons
           const groupsGrid = document.createElement('div');
           groupsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 w-full";
 
@@ -1135,13 +1250,11 @@
           const orderDiv = document.createElement('div');
           orderDiv.className = "max-w-2xl mx-auto w-full flex flex-col gap-6";
 
-          // Structured Selected Box (Where words go)
           const wordBoxResult = document.createElement('div');
           wordBoxResult.id = "sentence-result-container";
           wordBoxResult.className = "min-h-[72px] p-4 bg-brandCream border-4 border-dashed border-brandDarkBlue rounded-2xl flex flex-wrap gap-2 items-center justify-center";
           orderDiv.appendChild(wordBoxResult);
 
-          // Word Bank (Available words to tap)
           const wordBank = document.createElement('div');
           wordBank.id = "word-bank-container";
           wordBank.className = "flex flex-wrap gap-2 justify-center";
@@ -1160,11 +1273,9 @@
       }
     }
 
-    // Handles picking Options for MCQ / True-False / Categories
     function selectMcqOption(val, index, totalOpts) {
       state.selectedAnswer = val;
       
-      // Toggle selected styling across choices
       for (let i = 0; i < totalOpts; i++) {
         const btn = document.getElementById(`opt-${i}`);
         if (btn) {
@@ -1179,13 +1290,10 @@
       }
     }
 
-    // Word Ordering mechanics
     function addWordToSequence(word, btnElement) {
-      // Add word to answers sequence
       state.wordOrderSequence.push(word);
       btnElement.classList.add('opacity-30', 'pointer-events-none');
 
-      // Redraw output result slot
       const resultContainer = document.getElementById('sentence-result-container');
       resultContainer.innerHTML = "";
 
@@ -1194,11 +1302,9 @@
         item.className = "px-3 py-1.5 bg-brandDarkBlue text-white font-bold rounded-lg cursor-pointer flex items-center gap-1.5 border border-black";
         item.innerText = w;
         
-        // Clicking removes it back to word bank
         item.onclick = () => {
           state.wordOrderSequence.splice(index, 1);
           btnElement.classList.remove('opacity-30', 'pointer-events-none');
-          // Trigger a recursive update to result slots
           redrawWordSequence(word);
         };
         resultContainer.appendChild(item);
@@ -1209,11 +1315,9 @@
       const resultContainer = document.getElementById('sentence-result-container');
       resultContainer.innerHTML = "";
 
-      // Re-evaluate word bank elements visibility state
       const bankDiv = document.getElementById('word-bank-container');
       const buttons = bankDiv.getElementsByTagName('button');
       
-      // Map back and restore pointer events
       for (let btn of buttons) {
         if (btn.innerText === originalWord && btn.classList.contains('opacity-30')) {
           btn.classList.remove('opacity-30', 'pointer-events-none');
@@ -1244,21 +1348,21 @@
 
       let isCorrect = false;
 
-      // Evaluation depending on question design types
       if (q.type === 'mcq' || q.type === 'tf' || q.type === 'cate') {
         isCorrect = (state.selectedAnswer === q.answer);
       } else if (q.type === 'fill') {
         isCorrect = (state.fillInAnswer.trim().toLowerCase() === q.answer.toLowerCase());
       } else if (q.type === 'order') {
-        // String comparison checking
         const formedStr = state.wordOrderSequence.join(" ").replace(/\s*([,.?!])\s*/g, '$1');
         const formattedAnswer = q.answer.replace(/\s*([,.?!])\s*/g, '$1');
         isCorrect = (formedStr.toLowerCase() === formattedAnswer.toLowerCase());
       }
 
-      // Display results alert box
       if (isCorrect) {
+        // Trả lời đúng -> Kích hoạt âm thanh biểu dương sinh động & Pháo hoa rực rỡ!
         playSound('correct');
+        triggerCelebration();
+        
         state.score += 10;
         showCustomAlert(
           "🎉 Excellent! Great job!", 
@@ -1267,6 +1371,7 @@
           true
         );
       } else {
+        // Trả lời sai -> Âm thanh trầm buồn, khích lệ học tập
         playSound('incorrect');
         showCustomAlert(
           "😢 Try Again!", 
@@ -1277,7 +1382,6 @@
       }
     }
 
-    // Modal Manager
     function showCustomAlert(title, desc, actionTxt, isCorrect) {
       const alertBox = document.getElementById('custom-alert');
       const emoji = document.getElementById('alert-emoji');
@@ -1299,18 +1403,15 @@
       proceedToNextStep();
     }
 
-    // Determine and trigger state step progression
     function proceedToNextStep() {
       const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
       const levelQuestions = sec.levels[state.activeLevel] || [];
 
-      // Check if more questions exist inside active level
       if (state.activeQuestionIdx < levelQuestions.length - 1) {
         state.activeQuestionIdx++;
         updateHeaderUI();
         renderCurrentQuestion();
       } else {
-        // Level Complete Trigger!
         completeActiveLevel();
       }
     }
@@ -1319,27 +1420,24 @@
       playSound('levelUp');
       const levelKey = `${state.activeSectionId}-lvl${state.activeLevel}`;
       
-      // Add Points for Level completion
       let bonusMsg = "Congratulations!";
       if (!state.completedLevels[levelKey]) {
         state.completedLevels[levelKey] = true;
-        state.score += 50; // Level Clear Bonus Points
+        state.score += 50; 
         bonusMsg = "You've successfully completed this level and earned a heavy +50 Bonus points!";
       }
 
       saveState();
       updateHeaderUI();
 
-      // Check if all three levels of the section are completed
       const allLevelsDone = 
         state.completedLevels[`${state.activeSectionId}-lvl1`] && 
         state.completedLevels[`${state.activeSectionId}-lvl2`] && 
         state.completedLevels[`${state.activeSectionId}-lvl3`];
 
       if (allLevelsDone && !state.completedSections[state.activeSectionId]) {
-        // Complete the section entirely
         state.completedSections[state.activeSectionId] = true;
-        state.score += 100; // Section Clear Mega Bonus
+        state.score += 100; 
         saveState();
         updateHeaderUI();
 
@@ -1349,22 +1447,18 @@
           "RETURN TO DASHBOARD",
           true
         );
-        // Overwrite the overlay target behavior
         document.getElementById('alert-action').onclick = () => {
           document.getElementById('custom-alert').classList.add('hidden');
-          // Reset default click trigger
           document.getElementById('alert-action').setAttribute('onclick', 'closeAlert()');
           backToDashboard();
         };
       } else {
-        // Just standard level completion modal
         showCustomAlert(
           "🔥 Level Complete!",
           `${bonusMsg} Unlock next levels of Bloom's Taxonomy on the course path!`,
           "NEXT QUEST LEVEL",
           true
         );
-        // Override overlay target to progress up level
         document.getElementById('alert-action').onclick = () => {
           document.getElementById('custom-alert').classList.add('hidden');
           document.getElementById('alert-action').setAttribute('onclick', 'closeAlert()');
