@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My New School - Interactive Learning Hub</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Quicksand & Baloo 2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+            title: ['"Baloo 2"', 'cursive'],
+          },
+          colors: {
+            brandDarkBlue: '#123B73',
+            brandGold: '#F4A300',
+            brandOrange: '#CC4E00',
+            brandCream: '#F8F4E8',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F4E8;
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    /* Neobrutalism Styled Elements */
+    .neo-card {
+      background: #FFFFFF;
+      border: 4px solid #123B73;
+      box-shadow: 6px 6px 0px 0px #123B73;
+      border-radius: 24px;
+      transition: all 0.2s ease;
+    }
+    
+    .neo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px 0px #123B73;
+    }
+
+    .neo-btn-gold {
+      background: #F4A300;
+      color: #123B73;
+      border: 3px solid #123B73;
+      box-shadow: 4px 4px 0px 0px #123B73;
+      border-radius: 16px;
+      font-weight: 900;
+      transition: all 0.1s ease;
+    }
+
+    .neo-btn-gold:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px 0px #123B73;
+    }
+
+    .neo-btn-orange {
+      background: #CC4E00;
+      color: #FFFFFF;
+      border: 3px solid #123B73;
+      box-shadow: 4px 4px 0px 0px #123B73;
+      border-radius: 16px;
+      font-weight: 900;
+      transition: all 0.1s ease;
+    }
+
+    .neo-btn-orange:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px 0px #123B73;
+    }
+
+    .neo-btn-secondary {
+      background: #FFFFFF;
+      color: #123B73;
+      border: 3px solid #123B73;
+      box-shadow: 4px 4px 0px 0px #123B73;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: all 0.1s ease;
+    }
+
+    .neo-btn-secondary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px 0px #123B73;
+    }
+
+    .neo-option-btn {
+      border: 3px solid #123B73;
+      box-shadow: 3px 3px 0px 0px #123B73;
+      border-radius: 16px;
+      transition: all 0.1s ease;
+    }
+    
+    .neo-option-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #123B73;
+    }
+
+    /* Bounce animations */
+    @keyframes mini-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-mini {
+      animation: mini-bounce 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brandGold selection:text-brandDarkBlue">
+
+  <!-- TOP HEADER NAV -->
+  <header class="bg-brandDarkBlue text-white border-b-4 border-black px-4 py-4 md:px-8 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      
+      <!-- App Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="backToDashboard()">
+        <span class="text-3xl md:text-4xl animate-mini">🎒</span>
+        <div>
+          <h1 class="font-title text-2xl md:text-3xl tracking-wide font-extrabold text-brandGold">MY NEW SCHOOL</h1>
+          <p class="text-xs text-white/80 font-bold uppercase tracking-wider">Unit 1 - English 6 Global Success</p>
+        </div>
+      </div>
+
+      <!-- Gamification Stats Panel -->
+      <div class="flex flex-wrap items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+        <!-- Progress Segment -->
+        <div class="flex flex-col items-start min-w-[120px]">
+          <div class="flex justify-between w-full text-xs font-black text-brandGold mb-1">
+            <span>UNLOCKED SECTIONS</span>
+            <span id="header-progress-text">0/7</span>
+          </div>
+          <div class="w-full bg-[#0a2347] h-3.5 rounded-full border-2 border-white/40 overflow-hidden p-[2px]">
+            <div id="header-progress-bar" class="bg-brandGold h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Score counter -->
+        <div class="bg-[#0e2d59] border-2 border-brandGold px-4 py-1.5 rounded-2xl flex items-center gap-2">
+          <span class="text-xl">⭐️</span>
+          <div>
+            <div class="text-[10px] text-white/60 font-black leading-none">SCORE</div>
+            <div id="header-score" class="text-lg font-black text-brandGold leading-none mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Badge Tier -->
+        <div id="header-badge-container" class="bg-brandOrange border-2 border-white px-3 py-1.5 rounded-2xl text-xs font-black text-white shadow-sm flex items-center gap-1">
+          <span id="header-badge-emoji">🥉</span>
+          <span id="header-badge-name">Beginner</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER CONTAINER -->
+  <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-8 flex flex-col justify-start">
+    
+    <!-- APP NOTIFICATION COMPONENT (Success / Failure Overlays) -->
+    <div id="custom-alert" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white border-4 border-brandDarkBlue rounded-[32px] p-6 max-w-md w-full shadow-[8px_8px_0px_0px_#123B73] text-center transform scale-95 transition-all duration-300">
+        <div id="alert-emoji" class="text-6xl mb-4 animate-bounce">🎉</div>
+        <h3 id="alert-title" class="font-title text-2xl font-black text-brandDarkBlue mb-2">Awesome Job!</h3>
+        <p id="alert-desc" class="text-slate-600 font-bold text-base mb-6">You got the correct answer.</p>
+        <button id="alert-action" onclick="closeAlert()" class="w-full py-3 px-6 neo-btn-gold text-lg">
+          CONTINUE
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD COMPONENT -->
+    <div id="dashboard-view" class="block transition-opacity duration-300">
+      <div class="text-center max-w-2xl mx-auto mb-8 mt-4">
+        <h2 class="font-title text-3xl md:text-4xl text-brandDarkBlue font-black leading-tight">
+          Welcome to your interactive English Quest! 👋
+        </h2>
+        <p class="text-slate-600 text-sm md:text-base font-bold mt-2">
+          Earn score points, complete levels of Bloom's Taxonomy, and master the vocabulary & grammar of Unit 1!
+        </p>
+      </div>
+
+      <!-- Dashboard Sections Grid -->
+      <div id="sections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically generated section cards go here -->
+      </div>
+    </div>
+
+    <!-- INTERACTIVE CLASSROOM / SECTION COMPONENT -->
+    <div id="section-view" class="hidden transition-opacity duration-300">
+      
+      <!-- Back button and Navigation Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <button onclick="backToDashboard()" class="neo-btn-secondary px-5 py-2.5 flex items-center gap-2">
+          ⬅️ Back to Map
+        </button>
+        <div class="flex items-center gap-2 bg-white border-4 border-brandDarkBlue p-1.5 rounded-2xl shadow-[3px_3px_0px_0px_#123B73]">
+          <span class="text-sm font-bold text-brandDarkBlue px-3 py-1 bg-brandCream rounded-lg border-2 border-brandDarkBlue">
+            CURRENT UNIT PROGRESS
+          </span>
+          <span id="section-progress-fraction" class="text-sm font-black px-2 text-brandOrange">0/3 Levels</span>
+        </div>
+      </div>
+
+      <!-- Section Title & Bloom's Taxonomy Tabs -->
+      <div class="bg-white border-4 border-brandDarkBlue rounded-[28px] p-6 shadow-[6px_6px_0px_0px_#123B73] mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-black text-brandOrange tracking-widest uppercase">QUEST TOPIC</span>
+            <h2 id="active-section-title" class="font-title text-2xl md:text-3xl text-brandDarkBlue font-black">Getting Started</h2>
+            <p id="active-section-desc" class="text-slate-500 text-xs md:text-sm font-bold mt-1">Special day, new friends and school uniforms.</p>
+          </div>
+          
+          <!-- Bloom's levels markers -->
+          <div class="grid grid-cols-3 gap-2 bg-brandCream p-1.5 border-4 border-brandDarkBlue rounded-2xl w-full md:w-auto">
+            <button id="bloom-btn-1" onclick="switchLevel(1)" class="px-3 py-2 rounded-xl text-xs font-black text-center transition-all duration-150 shadow border-2 border-brandDarkBlue bg-brandDarkBlue text-white">
+              Lvl 1: Recognition
+            </button>
+            <button id="bloom-btn-2" onclick="switchLevel(2)" class="px-3 py-2 rounded-xl text-xs font-black text-center transition-all duration-150 border-2 border-transparent text-slate-500">
+              Lvl 2: Understanding
+            </button>
+            <button id="bloom-btn-3" onclick="switchLevel(3)" class="px-3 py-2 rounded-xl text-xs font-black text-center transition-all duration-150 border-2 border-transparent text-slate-500">
+              Lvl 3: Application
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE QUESTIONS CONTAINER (Duolingo Style Card) -->
+      <div id="quiz-card" class="bg-white border-4 border-brandDarkBlue rounded-[32px] p-6 md:p-10 shadow-[8px_8px_0px_0px_#123B73] min-h-[420px] flex flex-col justify-between">
+        
+        <!-- Progress index tracker inside a level -->
+        <div class="flex items-center justify-between border-b-2 border-brandCream pb-4 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-black uppercase text-brandDarkBlue px-2 py-1 bg-brandCream rounded-md" id="question-type-badge">
+              Multiple Choice
+            </span>
+            <span class="text-xs text-slate-400 font-bold" id="question-tip">Select the best answer!</span>
+          </div>
+          <div class="text-xs font-black text-brandDarkBlue">
+            Question <span id="current-question-index-txt">1</span> of <span id="total-questions-count-txt">10</span>
+          </div>
+        </div>
+
+        <!-- Question Text Prompt -->
+        <div class="my-6">
+          <div id="quiz-question-title" class="font-title text-xl md:text-2xl text-brandDarkBlue text-center font-black leading-normal max-w-3xl mx-auto">
+            Who is Vy's new friend at school?
+          </div>
+          
+          <!-- Visual cue or custom context block (Used for dialogue completions, readings or listenings) -->
+          <div id="quiz-context-block" class="hidden mt-4 bg-brandCream border-2 border-dashed border-brandDarkBlue rounded-2xl p-4 max-w-2xl mx-auto text-sm text-brandDarkBlue/80 font-bold text-center">
+            Context: Hi Duy, this is Phong.
+          </div>
+        </div>
+
+        <!-- Interactive Question Elements Wrapper -->
+        <div id="quiz-inputs-wrapper" class="my-6">
+          <!-- Dynamic templates (MCQ, True-False, Ordering, Fill input) loaded here -->
+        </div>
+
+        <!-- Control Action Footer -->
+        <div class="border-t-2 border-brandCream pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-slate-400 font-bold text-sm">
+            <span class="text-xl">💡</span>
+            <span id="quick-tip-bar">Hint: Think about your textbook's Unit 1 opening conversation!</span>
+          </div>
+          <button id="submit-answer-btn" onclick="checkSelectedAnswer()" class="w-full md:w-auto px-10 py-4 neo-btn-orange text-lg uppercase tracking-wider">
+            Check Answer
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- STATS FOOTER -->
+  <footer class="bg-brandDarkBlue text-white/60 border-t-4 border-black text-center py-6 text-sm font-bold">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>© 2026 Interactive Grade 6 Learning Hub. Built for active engagement and gamified learning.</p>
+      <div class="flex gap-4">
+        <button onclick="resetLearningProgress()" class="text-xs text-brandGold hover:underline font-black bg-white/10 px-3 py-1 rounded-md border border-white/20">
+          🔄 Reset Progress Data
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CORE APPLICATION JAVASCRIPT STATE ENGINE & QUESTIONS DATA -->
+  <script>
+    // =========================================================================
+    // 1. DATA DICTIONARY - UNIT 1: MY NEW SCHOOL (7 SECTIONS, 3 LEVELS EACH)
+    // Full dataset matching Vietnam 6th Grade English syllabus
+    // =========================================================================
+    const UNIT1_SECTIONS = [
+      {
+        id: "getting-started",
+        title: "Getting Started",
+        desc: "Special day, new friends, and smart school uniforms.",
+        icon: "🏫",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "Who is Vy's new friend that she introduces to Phong?",
+              options: ["Duy", "Nam", "Mai", "Phong"],
+              answer: "Duy",
+              tip: "In the introductory conversation, Vy introduces Duy to Phong!"
+            },
+            {
+              type: "tf",
+              question: "Phong, Vy, and Duy are all going to the same new school.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "They are all students of An Son Lower Secondary School!"
+            },
+            {
+              type: "mcq",
+              question: "How do Phong and Vy feel about starting their first day of school?",
+              options: ["Bored", "Excited & Nervous", "Angry", "Tired"],
+              answer: "Excited & Nervous",
+              tip: "They feel excited about their new school but a bit nervous too."
+            },
+            {
+              type: "mcq",
+              question: "Who is knocking at Phong's door in the morning?",
+              options: ["His teacher", "His mother", "Duy and Vy", "Phong's cousin"],
+              answer: "Duy and Vy",
+              tip: "Duy and Vy arrive early to walk to school together with Phong."
+            }
+          ],
+          2: [
+            {
+              type: "fill",
+              question: "Phong's mother is buying ______ school things for him. (Type the missing word)",
+              answer: "some",
+              hint: "s _ _ _",
+              tip: "We use 'some' for non-specific plural nouns in affirmative sentences."
+            },
+            {
+              type: "cate",
+              question: "Classify 'PENCIL SHARPENER' into its proper category:",
+              item: "Pencil Sharpener",
+              options: ["School Supply", "School Activity"],
+              answer: "School Supply",
+              tip: "A pencil sharpener is a stationary object used to sharpen lead pencils."
+            },
+            {
+              type: "cate",
+              question: "Classify 'WEARING UNIFORM' into its proper category:",
+              item: "Wearing Uniform",
+              options: ["School Supply", "School Activity"],
+              answer: "School Activity",
+              tip: "Putting on and wearing your school uniform is a daily student activity."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Reorganize the words to make a correct positive statement:",
+              options: ["I", "love", "wearing", "my", "school", "uniform"],
+              answer: "I love wearing my school uniform",
+              tip: "The subject 'I' is followed by verb 'love' and the gerund object 'wearing'."
+            },
+            {
+              type: "order",
+              question: "Put the words in order to create Vy's greeting to Phong:",
+              options: ["Hi", "Phong", "are", "you", "ready", "for", "school"],
+              answer: "Hi Phong are you ready for school",
+              tip: "Begin with greetings followed by a friendly interrogative question."
+            }
+          ]
+        }
+      },
+      {
+        id: "closer-look-1",
+        title: "A Closer Look 1",
+        desc: "Interactive vocabulary about school tools and subjects.",
+        icon: "✏️",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "Which tool do you use to perform mathematical calculations?",
+              options: ["Calculator", "Pencil sharpener", "Compass", "Notebook"],
+              answer: "Calculator",
+              tip: "A calculator is an electronic gadget used for math classes."
+            },
+            {
+              type: "mcq",
+              question: "What is a circular tool with two legs used for drawing clean circles?",
+              options: ["Ruler", "Compass", "Notebook", "School bag"],
+              answer: "Compass",
+              tip: "A compass helps draw perfect mathematical geometrical circles."
+            },
+            {
+              type: "tf",
+              question: "A pencil case is a small container to keep pens, pencils, and rubbers organized.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "Correct! We store writing utensils inside a school pencil case."
+            }
+          ],
+          2: [
+            {
+              type: "cate",
+              question: "Identify the correct collocated verb. Which verb matches with 'FOOTBALL'?",
+              item: "Football",
+              options: ["Play", "Do", "Have", "Study"],
+              answer: "Play",
+              tip: "We 'play' competitive ball games and sports like football, badminton, and chess."
+            },
+            {
+              type: "cate",
+              question: "Identify the correct collocated verb. Which verb matches with 'HOMEWORK'?",
+              item: "Homework",
+              options: ["Play", "Do", "Have", "Study"],
+              answer: "Do",
+              tip: "We always say 'do homework' or 'do exercises'!"
+            },
+            {
+              type: "fill",
+              question: "Complete the collocation sentence: At 9:00 AM, our grade 6 classes __________ English lessons.",
+              answer: "have",
+              hint: "h _ v _",
+              tip: "We use 'have' with lessons, lunches, and school subjects."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Construct the correct present statement:",
+              options: ["We", "usually", "play", "badminton", "after", "school"],
+              answer: "We usually play badminton after school",
+              tip: "Adverbs of frequency like 'usually' come before primary action verbs."
+            },
+            {
+              type: "fill",
+              question: "Complete the definition: A __________ is a book of plain or lined pages where students take class notes.",
+              answer: "notebook",
+              hint: "n _ _ _ b _ _ _",
+              tip: "Students write down calculations, vocabulary, and teachers' guidance in notebooks."
+            }
+          ]
+        }
+      },
+      {
+        id: "closer-look-2",
+        title: "A Closer Look 2",
+        desc: "Grammar Quest: Present Simple tense & Adverbs of Frequency.",
+        icon: "📚",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "Choose the correct verb form: He ______ to school by bicycle every morning.",
+              options: ["ride", "rides", "riding", "is ride"],
+              answer: "rides",
+              tip: "For singular third-person subjects (He/She/It), we add 's' or 'es' in the Simple Present."
+            },
+            {
+              type: "mcq",
+              question: "Select the correct negative helping verb: We ______ wear uniforms on Sundays.",
+              options: ["don't", "doesn't", "not", "aren't"],
+              answer: "don't",
+              tip: "We use 'don't' for plural subjects (We/They/You/I) to create a negative statement."
+            },
+            {
+              type: "tf",
+              question: "In the sentence 'She always gets up early', the adverb of frequency 'always' is placed BEFORE the main verb.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "Correct! Adverbs of frequency always stand before the main action verbs but after the verb 'to be'."
+            }
+          ],
+          2: [
+            {
+              type: "fill",
+              question: "Put the verb in parentheses in the correct form: She (not have) _____________ English classes on Thursday.",
+              answer: "doesn't have",
+              hint: "d _ _ _ _ ' t   h _ _ _",
+              tip: "The negative form of simple present for 'she' is 'doesn't' + base verb 'have'."
+            },
+            {
+              type: "cate",
+              question: "Classify the frequency word 'ALWAYS' based on its common percentage of occurrence:",
+              item: "Always (100%)",
+              options: ["High Frequency (80-100%)", "Low Frequency (0-20%)"],
+              answer: "High Frequency (80-100%)",
+              tip: "Always means happening continuously at all times, reflecting 100% frequency."
+            },
+            {
+              type: "cate",
+              question: "Classify the frequency word 'SELDOM' based on its common percentage of occurrence:",
+              item: "Seldom (10%)",
+              options: ["High Frequency (80-100%)", "Low Frequency (0-20%)"],
+              answer: "Low Frequency (0-20%)",
+              tip: "Seldom means rarely or almost never, reflecting a very low frequency percentage."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Arrange the words into a grammatically correct present simple question:",
+              options: ["Does", "your", "brother", "walk", "to", "school", "every", "day"],
+              answer: "Does your brother walk to school every day",
+              tip: "Questions for singular third-person subjects begin with 'Does' + Subject + Base Verb."
+            },
+            {
+              type: "order",
+              question: "Create a negative sentence reflecting a healthy habit:",
+              options: ["I", "never", "stay", "up", "late", "on", "weekdays"],
+              answer: "I never stay up late on weekdays",
+              tip: "The adverb 'never' makes the sentence negative without needing auxiliary verbs."
+            }
+          ]
+        }
+      },
+      {
+        id: "communication",
+        title: "Communication",
+        desc: "Social skills, greeting protocols, and sharing school details.",
+        icon: "💬",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "What is the most polite greeting when you meet a classmate for the first time?",
+              options: ["Go away!", "Nice to meet you!", "What are you doing?", "Give me your bag."],
+              answer: "Nice to meet you!",
+              tip: "Saying 'Nice to meet you' sets a friendly, respectful tone for a new friendship."
+            },
+            {
+              type: "mcq",
+              question: "If a friend asks 'Can you pass me the rubber, please?', what do you say?",
+              options: ["Yes, sure.", "No, it's mine.", "What is that?", "Why should I?"],
+              answer: "Yes, sure.",
+              tip: "Politely hand it over while saying 'Yes, sure' or 'Here you are'."
+            },
+            {
+              type: "tf",
+              question: "It is standard communication etiquette to say 'Thank you' when someone lends you their pen.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "Always practice gratitude by saying 'Thank you' to helpful friends."
+            }
+          ],
+          2: [
+            {
+              type: "fill",
+              question: "Fill in the conversational blank: 'Hey Phong, _______ school do you go to?' - 'I go to An Son Secondary School.'",
+              answer: "which",
+              hint: "w _ _ c _",
+              tip: "We use 'which' to ask about choices or particular schools."
+            },
+            {
+              type: "fill",
+              question: "Provide the greeting answer: 'Have a great day at school, children!' - 'Thank you, Mom! Good-______!'",
+              answer: "bye",
+              hint: "b _ _",
+              tip: "Students say 'Goodbye' when leaving for school."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Reconstruct a polite classroom request to share a book:",
+              options: ["Can", "I", "share", "your", "textbook", "with", "you"],
+              answer: "Can I share your textbook with you",
+              tip: "We request permission politely starting with 'Can I' or 'May I'."
+            }
+          ]
+        }
+      },
+      {
+        id: "skills-1",
+        title: "Skills 1",
+        desc: "Improve your descriptive text reading and school speech delivery.",
+        icon: "📖",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "According to standard texts, boarding school students ______.",
+              options: ["go home every day", "study and live at the school", "only study online", "have no teachers"],
+              answer: "study and live at the school",
+              tip: "Boarding school means students eat, sleep, live, and study there during weekdays."
+            },
+            {
+              type: "tf",
+              question: "An international school welcomes students from various countries and usually teaches in English.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "International institutions often feature multi-national classes and bilingual courses."
+            }
+          ],
+          2: [
+            {
+              type: "fill",
+              question: "Complete the sentence: My school has a large __________ where students play football, basketball, and run around.",
+              answer: "playground",
+              hint: "p _ _ _ g _ _ _ n d",
+              tip: "The playground or school yard is the area designated for outdoor physical activity."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Create a welcoming statement describing your school's facilities:",
+              options: ["My", "new", "school", "has", "twenty", "modern", "classrooms"],
+              answer: "My new school has twenty modern classrooms",
+              tip: "Use proper possessive pronouns followed by adjectives and quantitative nouns."
+            }
+          ]
+        }
+      },
+      {
+        id: "skills-2",
+        title: "Skills 2",
+        desc: "Develop your listening skills and write an introduction.",
+        icon: "🎧",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "When writing an email to a friend introducing your school, you start with:",
+              options: ["Dear [Friend's Name],", "Goodbye,", "To whom it may concern,", "Sincerely yours,"],
+              answer: "Dear [Friend's Name],",
+              tip: "Informal, friendly letters start with 'Dear [Name]' or 'Hi [Name]'."
+            },
+            {
+              type: "tf",
+              question: "Listening strategies suggest you should read the questions BEFORE the audio tape plays.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "Pre-reading helps you anticipate key details and vocabulary to listen for."
+            }
+          ],
+          2: [
+            {
+              type: "fill",
+              question: "Fill in the typical writing closing: 'Write back to me soon! Best __________, Duy.'",
+              answer: "wishes",
+              hint: "w _ s _ e s",
+              tip: "We close friendly letters with expressions like 'Best wishes' or 'Warmly'."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Reorganize the closing prompt:",
+              options: ["Tell", "me", "about", "your", "new", "school", "in", "your", "next", "email"],
+              answer: "Tell me about your new school in your next email",
+              tip: "A friendly imperative statement prompting a written response."
+            }
+          ]
+        }
+      },
+      {
+        id: "looking-back",
+        title: "Looking Back",
+        desc: "Consolidate Unit 1 knowledge and review your Dream School project.",
+        icon: "🌟",
+        levels: {
+          1: [
+            {
+              type: "mcq",
+              question: "Which word has a different pronunciation in the underlined part? (s-u-n / s-t-u-d-y / u-n-i-f-o-r-m)",
+              options: ["sun", "study", "uniform"],
+              answer: "uniform",
+              tip: "The 'u' in 'uniform' is pronounced /juː/ while the others are short /ʌ/ sounds!"
+            },
+            {
+              type: "tf",
+              question: "The plural form of 'pencil' is 'pencils'.",
+              options: ["True", "False"],
+              answer: "True",
+              tip: "Regular nouns form their plurals by simply appending an 's'."
+            }
+          ],
+          2: [
+            {
+              type: "fill",
+              question: "Identify the odd word out: (calculator, compass, classmate, rubber)",
+              answer: "classmate",
+              tip: "Calculator, compass, and rubber are objects, while classmate is a person."
+            }
+          ],
+          3: [
+            {
+              type: "order",
+              question: "Perfect sentence checking: Arrange to complete the review quest:",
+              options: ["Now", "I", "can", "talk", "about", "my", "school", "confidently"],
+              answer: "Now I can talk about my school confidently",
+              tip: "This is the ultimate learning goal of Unit 1! Celebrate your progress!"
+            }
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. AUDIO SYNTHESIZER SYSTEM (Web Audio API)
+    // Dynamic interactive sounds - No external asset load errors!
+    // =========================================================================
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSound(type) {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          // Playful high double-ding
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          gainNode.gain.setValueAtTime(0.15, now);
+          osc.start(now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1, now + 0.1); // E5
+          gainNode.gain.setValueAtTime(0.15, now + 0.1);
+          osc.stop(now + 0.25);
+        } else if (type === 'incorrect') {
+          // Low-toned brief buzz
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, now);
+          gainNode.gain.setValueAtTime(0.1, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'levelUp') {
+          // Energetic ascending fanfare
+          const notes = [261.63, 329.63, 392.00, 523.25]; // C4, E4, G4, C5
+          notes.forEach((freq, idx) => {
+            const individualOsc = audioCtx.createOscillator();
+            const individualGain = audioCtx.createGain();
+            individualOsc.connect(individualGain);
+            individualGain.connect(audioCtx.destination);
+            
+            individualOsc.type = 'sine';
+            individualOsc.frequency.setValueAtTime(freq, now + (idx * 0.1));
+            individualGain.gain.setValueAtTime(0.12, now + (idx * 0.1));
+            individualGain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.1) + 0.25);
+            
+            individualOsc.start(now + (idx * 0.1));
+            individualOsc.stop(now + (idx * 0.1) + 0.3);
+          });
+        }
+      } catch (err) {
+        console.warn("Audio Context could not start:", err);
+      }
+    }
+
+
+    // =========================================================================
+    // 3. PERSISTENT SYSTEM STATE ENGINE (Local Storage Integrated)
+    // =========================================================================
+    let state = {
+      score: 0,
+      completedSections: {}, // e.g., { "getting-started": true }
+      completedLevels: {}, // e.g., { "getting-started-lvl1": true }
+      activeSectionId: null,
+      activeLevel: 1,
+      activeQuestionIdx: 0,
+      
+      // Temporary question responses
+      selectedAnswer: "",
+      fillInAnswer: "",
+      wordOrderSequence: [],
+    };
+
+    // Load progress from Local Storage
+    function loadState() {
+      const storedScore = localStorage.getItem('school_quest_score');
+      const storedSecs = localStorage.getItem('school_quest_secs');
+      const storedLvls = localStorage.getItem('school_quest_lvls');
+
+      if (storedScore !== null) state.score = parseInt(storedScore, 10);
+      if (storedSecs !== null) state.completedSections = JSON.parse(storedSecs);
+      if (storedLvls !== null) state.completedLevels = JSON.parse(storedLvls);
+    }
+
+    // Save progress to Local Storage
+    function saveState() {
+      localStorage.setItem('school_quest_score', state.score.toString());
+      localStorage.setItem('school_quest_secs', JSON.stringify(state.completedSections));
+      localStorage.setItem('school_quest_lvls', JSON.stringify(state.completedLevels));
+    }
+
+    // Clear state
+    function resetLearningProgress() {
+      if (confirm("Are you sure you want to reset all your progress, points, and unlock achievements?")) {
+        localStorage.clear();
+        state.score = 0;
+        state.completedSections = {};
+        state.completedLevels = {};
+        state.activeSectionId = null;
+        state.activeLevel = 1;
+        state.activeQuestionIdx = 0;
+        saveState();
+        updateHeaderUI();
+        renderDashboard();
+        backToDashboard();
+      }
+    }
+
+    // Determine Rank Badge Based on current point count
+    function evaluateRankBadge() {
+      const score = state.score;
+      if (score >= 400) {
+        return { name: "Unit Champion", emoji: "🏆", bgClass: "bg-yellow-500 border-yellow-200" };
+      } else if (score >= 200) {
+        return { name: "Master", emoji: "🥇", bgClass: "bg-indigo-600 border-indigo-300" };
+      } else if (score >= 80) {
+        return { name: "Explorer", emoji: "🥈", bgClass: "bg-brandOrange border-orange-300" };
+      }
+      return { name: "Beginner", emoji: "🥉", bgClass: "bg-[#123B73] border-blue-400" };
+    }
+
+
+    // =========================================================================
+    // 4. UI RENDER ENGINE
+    // =========================================================================
+
+    // Redraw and recalculate Top Navigation Elements
+    function updateHeaderUI() {
+      // Score update
+      document.getElementById('header-score').innerText = state.score;
+
+      // Unlocked count
+      const totalCount = UNIT1_SECTIONS.length;
+      const completedCount = Object.keys(state.completedSections).filter(k => state.completedSections[k]).length;
+      document.getElementById('header-progress-text').innerText = `${completedCount}/${totalCount}`;
+      
+      const pct = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+
+      // Badge Tier UI
+      const badge = evaluateRankBadge();
+      const badgeContainer = document.getElementById('header-badge-container');
+      document.getElementById('header-badge-emoji').innerText = badge.emoji;
+      document.getElementById('header-badge-name').innerText = badge.name;
+      badgeContainer.className = `border-2 px-3 py-1.5 rounded-2xl text-xs font-black text-white shadow-sm flex items-center gap-1 ${badge.bgClass}`;
+    }
+
+    // Draw the main homepage grid containing Unit 1 section Cards
+    function renderDashboard() {
+      const grid = document.getElementById('sections-grid');
+      grid.innerHTML = "";
+
+      UNIT1_SECTIONS.forEach(sec => {
+        const isSecCompleted = !!state.completedSections[sec.id];
+        
+        // Count how many levels are cleared in this section
+        let levelsCompleted = 0;
+        if (state.completedLevels[`${sec.id}-lvl1`]) levelsCompleted++;
+        if (state.completedLevels[`${sec.id}-lvl2`]) levelsCompleted++;
+        if (state.completedLevels[`${sec.id}-lvl3`]) levelsCompleted++;
+
+        const completionPct = (levelsCompleted / 3) * 100;
+
+        const card = document.createElement('div');
+        card.className = "neo-card p-6 flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-4xl p-2.5 bg-brandCream border-2 border-brandDarkBlue rounded-2xl shadow-[3px_3px_0px_0px_#123B73]">
+                ${sec.icon}
+              </span>
+              ${isSecCompleted ? '<span class="text-xs font-extrabold bg-green-100 text-green-700 border-2 border-green-600 px-3 py-1 rounded-full uppercase">🏆 Perfected</span>' : ''}
+            </div>
+            <h3 class="font-title text-2xl text-brandDarkBlue font-black">${sec.title}</h3>
+            <p class="text-slate-500 text-sm font-bold mt-1.5 leading-relaxed">${sec.desc}</p>
+          </div>
+
+          <div class="mt-8">
+            <!-- Level count tracking subbar -->
+            <div class="flex justify-between items-center text-xs font-black mb-1 text-slate-400">
+              <span class="uppercase tracking-wider">LEVEL PROGRESS</span>
+              <span class="${levelsCompleted === 3 ? 'text-green-600' : 'text-brandDarkBlue'}">${levelsCompleted}/3 Levels</span>
+            </div>
+            
+            <div class="w-full bg-slate-100 h-3 rounded-full border-2 border-brandDarkBlue overflow-hidden p-[1px] mb-5">
+              <div class="h-full rounded-full transition-all duration-300 ${levelsCompleted === 3 ? 'bg-green-500' : 'bg-brandGold'}" style="width: ${completionPct}%"></div>
+            </div>
+
+            <button onclick="startSection('${sec.id}')" class="w-full py-3 px-4 neo-btn-orange text-center uppercase tracking-wide">
+              ${isSecCompleted ? "Practice Again" : "Play Quest"}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Transition viewports: Dashboard <--> Play Area
+    function startSection(sectionId) {
+      initAudio();
+      state.activeSectionId = sectionId;
+      state.activeLevel = 1;
+      state.activeQuestionIdx = 0;
+
+      // If Level 1 is already cleared but 2 isn't, jump to Level 2.
+      if (state.completedLevels[`${sectionId}-lvl1`] && !state.completedLevels[`${sectionId}-lvl2`]) {
+        state.activeLevel = 2;
+      } else if (state.completedLevels[`${sectionId}-lvl1`] && state.completedLevels[`${sectionId}-lvl2`] && !state.completedLevels[`${sectionId}-lvl3`]) {
+        state.activeLevel = 3;
+      }
+
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('section-view').classList.remove('hidden');
+
+      updateSectionMetadataUI();
+      renderCurrentQuestion();
+    }
+
+    function backToDashboard() {
+      state.activeSectionId = null;
+      document.getElementById('section-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      renderDashboard();
+    }
+
+    // Draw active level indicators and current Quest Title information
+    function updateSectionMetadataUI() {
+      const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
+      if (!sec) return;
+
+      document.getElementById('active-section-title').innerText = sec.title;
+      document.getElementById('active-section-desc').innerText = sec.desc;
+
+      // Level Progress Bar Counter info
+      let levelsCompleted = 0;
+      if (state.completedLevels[`${sec.id}-lvl1`]) levelsCompleted++;
+      if (state.completedLevels[`${sec.id}-lvl2`]) levelsCompleted++;
+      if (state.completedLevels[`${sec.id}-lvl3`]) levelsCompleted++;
+      document.getElementById('section-progress-fraction').innerText = `${levelsCompleted}/3 Levels`;
+
+      // Update level tabs classes active/locked state
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`bloom-btn-${i}`);
+        let classificationText = i === 1 ? "Lvl 1: Recognition" : i === 2 ? "Lvl 2: Understanding" : "Lvl 3: Application";
+        btn.innerText = classificationText;
+
+        // Reset class list
+        btn.className = "px-3 py-2 rounded-xl text-xs font-black text-center transition-all duration-150 border-2 ";
+
+        if (state.activeLevel === i) {
+          btn.className += "bg-brandDarkBlue text-white border-brandDarkBlue shadow shadow-brandDarkBlue";
+        } else {
+          // Check if previous levels are done to allow jumping or viewing unlocked levels
+          const canAccess = (i === 1) || state.completedLevels[`${sec.id}-lvl${i-1}`];
+          if (canAccess) {
+            btn.className += "border-brandDarkBlue bg-white text-brandDarkBlue hover:bg-brandCream cursor-pointer";
+            btn.setAttribute('onclick', `switchLevel(${i})`);
+          } else {
+            btn.className += "border-slate-200 bg-slate-100 text-slate-300 cursor-not-allowed";
+            btn.removeAttribute('onclick');
+          }
+        }
+      }
+    }
+
+    // Toggle active level within the section
+    function switchLevel(levelNum) {
+      initAudio();
+      state.activeLevel = levelNum;
+      state.activeQuestionIdx = 0;
+      updateSectionMetadataUI();
+      renderCurrentQuestion();
+    }
+
+    // Render Quest Question layout depending on curriculum types
+    function renderCurrentQuestion() {
+      const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
+      const levelQuestions = sec.levels[state.activeLevel] || [];
+      
+      // Safety guard check
+      if (levelQuestions.length === 0) {
+        document.getElementById('quiz-inputs-wrapper').innerHTML = `
+          <div class="text-center py-8">
+            <span class="text-5xl">🚧</span>
+            <h4 class="font-title text-xl font-bold text-brandDarkBlue mt-4">Level Under Construction!</h4>
+            <p class="text-slate-400 text-sm">Please try another Level or Section while we work on updating this deck.</p>
+          </div>
+        `;
+        document.getElementById('submit-answer-btn').style.display = "none";
+        return;
+      }
+
+      // Reset state answer containers
+      state.selectedAnswer = "";
+      state.fillInAnswer = "";
+      state.wordOrderSequence = [];
+
+      // Render indices
+      document.getElementById('current-question-index-txt').innerText = state.activeQuestionIdx + 1;
+      document.getElementById('total-questions-count-txt').innerText = levelQuestions.length;
+
+      const q = levelQuestions[state.activeQuestionIdx];
+      document.getElementById('quiz-question-title').innerText = q.question;
+
+      // Handle Context rendering (if tip or extra instructions are available)
+      const contextBlock = document.getElementById('quiz-context-block');
+      if (q.tip) {
+        contextBlock.classList.remove('hidden');
+        contextBlock.innerHTML = `🌟 <strong>Learning Tip:</strong> ${q.tip}`;
+      } else {
+        contextBlock.classList.add('hidden');
+      }
+
+      const inputsWrapper = document.getElementById('quiz-inputs-wrapper');
+      inputsWrapper.innerHTML = ""; // Clear existing templates
+
+      // Render Submit button view
+      document.getElementById('submit-answer-btn').style.display = "block";
+      document.getElementById('submit-answer-btn').innerText = "Check Answer";
+
+      // Choose question interface depending on question template
+      switch (q.type) {
+        case "mcq":
+        case "tf":
+          document.getElementById('question-type-badge').innerText = q.type === "mcq" ? "Multiple Choice" : "True or False";
+          document.getElementById('question-tip').innerText = "Pick the single correct choice from options below.";
+          
+          // Generate beautiful multiple choices buttons grid
+          const mcqGrid = document.createElement('div');
+          mcqGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto";
+          
+          q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = "p-4 font-bold text-lg text-left bg-white neo-option-btn border-4 border-brandDarkBlue flex items-center gap-3";
+            btn.id = `opt-${index}`;
+            btn.onclick = () => selectMcqOption(opt, index, q.options.length);
+            
+            // Generate visual letter badges
+            const letter = String.fromCharCode(65 + index); // A, B, C...
+            btn.innerHTML = `
+              <span class="w-8 h-8 rounded-lg bg-brandCream border-2 border-brandDarkBlue flex items-center justify-center font-black text-brandDarkBlue text-sm">
+                ${letter}
+              </span>
+              <span class="text-brandDarkBlue">${opt}</span>
+            `;
+            mcqGrid.appendChild(btn);
+          });
+          inputsWrapper.appendChild(mcqGrid);
+          break;
+
+        case "fill":
+          document.getElementById('question-type-badge').innerText = "Fill In The Blank";
+          document.getElementById('question-tip').innerText = "Carefully type your answer inside the input box below.";
+
+          const fillDiv = document.createElement('div');
+          fillDiv.className = "max-w-md mx-auto text-center flex flex-col items-center gap-3";
+          
+          const input = document.createElement('input');
+          input.type = "text";
+          input.id = "fill-input-field";
+          input.placeholder = "Type your answer here...";
+          input.className = "w-full p-4 border-4 border-brandDarkBlue rounded-2xl text-center text-xl font-bold text-brandDarkBlue focus:ring-4 focus:ring-brandGold/30 outline-none";
+          input.oninput = (e) => { state.fillInAnswer = e.target.value; };
+          
+          fillDiv.appendChild(input);
+
+          if (q.hint) {
+            const hintTxt = document.createElement('p');
+            hintTxt.className = "text-xs font-black text-brandOrange tracking-wide uppercase bg-orange-100 px-3 py-1 rounded-md border-2 border-brandOrange mt-1";
+            hintTxt.innerText = `💡 Letters Clue: ${q.hint}`;
+            fillDiv.appendChild(hintTxt);
+          }
+
+          inputsWrapper.appendChild(fillDiv);
+          break;
+
+        case "cate":
+          document.getElementById('question-type-badge').innerText = "Classification";
+          document.getElementById('question-tip').innerText = "Assign the target item to the correct group box.";
+
+          const cateDiv = document.createElement('div');
+          cateDiv.className = "max-w-xl mx-auto flex flex-col items-center gap-6";
+
+          // Target Item box
+          const targetBox = document.createElement('div');
+          targetBox.className = "bg-brandGold border-4 border-brandDarkBlue px-8 py-5 rounded-2xl shadow-[4px_4px_0px_0px_#123B73] font-black text-2xl text-brandDarkBlue tracking-wider animate-mini";
+          targetBox.innerText = q.item;
+          cateDiv.appendChild(targetBox);
+
+          // Group selector buttons
+          const groupsGrid = document.createElement('div');
+          groupsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 w-full";
+
+          q.options.forEach((group, index) => {
+            const btn = document.createElement('button');
+            btn.className = "p-4 text-center bg-white neo-option-btn border-4 border-brandDarkBlue font-black text-lg text-brandDarkBlue hover:bg-brandCream";
+            btn.id = `opt-${index}`;
+            btn.onclick = () => selectMcqOption(group, index, q.options.length);
+            btn.innerText = group;
+            groupsGrid.appendChild(btn);
+          });
+
+          cateDiv.appendChild(groupsGrid);
+          inputsWrapper.appendChild(cateDiv);
+          break;
+
+        case "order":
+          document.getElementById('question-type-badge').innerText = "Sentence Builder";
+          document.getElementById('question-tip').innerText = "Tap the word blocks to arrange them in correct syntax order.";
+
+          const orderDiv = document.createElement('div');
+          orderDiv.className = "max-w-2xl mx-auto w-full flex flex-col gap-6";
+
+          // Structured Selected Box (Where words go)
+          const wordBoxResult = document.createElement('div');
+          wordBoxResult.id = "sentence-result-container";
+          wordBoxResult.className = "min-h-[72px] p-4 bg-brandCream border-4 border-dashed border-brandDarkBlue rounded-2xl flex flex-wrap gap-2 items-center justify-center";
+          orderDiv.appendChild(wordBoxResult);
+
+          // Word Bank (Available words to tap)
+          const wordBank = document.createElement('div');
+          wordBank.id = "word-bank-container";
+          wordBank.className = "flex flex-wrap gap-2 justify-center";
+          
+          q.options.forEach((word) => {
+            const wordBtn = document.createElement('button');
+            wordBtn.className = "px-4 py-2 bg-white text-brandDarkBlue font-bold border-2 border-brandDarkBlue rounded-xl shadow-[2px_2px_0px_0px_#123B73] active:translate-y-1 transition-all";
+            wordBtn.innerText = word;
+            wordBtn.onclick = () => addWordToSequence(word, wordBtn);
+            wordBank.appendChild(wordBtn);
+          });
+          orderDiv.appendChild(wordBank);
+
+          inputsWrapper.appendChild(orderDiv);
+          break;
+      }
+    }
+
+    // Handles picking Options for MCQ / True-False / Categories
+    function selectMcqOption(val, index, totalOpts) {
+      state.selectedAnswer = val;
+      
+      // Toggle selected styling across choices
+      for (let i = 0; i < totalOpts; i++) {
+        const btn = document.getElementById(`opt-${i}`);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add('bg-brandGold', 'border-brandDarkBlue', 'scale-102');
+            btn.style.boxShadow = "1px 1px 0px 0px #123B73";
+          } else {
+            btn.classList.remove('bg-brandGold', 'scale-102');
+            btn.style.boxShadow = "3px 3px 0px 0px #123B73";
+          }
+        }
+      }
+    }
+
+    // Word Ordering mechanics
+    function addWordToSequence(word, btnElement) {
+      // Add word to answers sequence
+      state.wordOrderSequence.push(word);
+      btnElement.classList.add('opacity-30', 'pointer-events-none');
+
+      // Redraw output result slot
+      const resultContainer = document.getElementById('sentence-result-container');
+      resultContainer.innerHTML = "";
+
+      state.wordOrderSequence.forEach((w, index) => {
+        const item = document.createElement('span');
+        item.className = "px-3 py-1.5 bg-brandDarkBlue text-white font-bold rounded-lg cursor-pointer flex items-center gap-1.5 border border-black";
+        item.innerText = w;
+        
+        // Clicking removes it back to word bank
+        item.onclick = () => {
+          state.wordOrderSequence.splice(index, 1);
+          btnElement.classList.remove('opacity-30', 'pointer-events-none');
+          // Trigger a recursive update to result slots
+          redrawWordSequence(word);
+        };
+        resultContainer.appendChild(item);
+      });
+    }
+
+    function redrawWordSequence(originalWord) {
+      const resultContainer = document.getElementById('sentence-result-container');
+      resultContainer.innerHTML = "";
+
+      // Re-evaluate word bank elements visibility state
+      const bankDiv = document.getElementById('word-bank-container');
+      const buttons = bankDiv.getElementsByTagName('button');
+      
+      // Map back and restore pointer events
+      for (let btn of buttons) {
+        if (btn.innerText === originalWord && btn.classList.contains('opacity-30')) {
+          btn.classList.remove('opacity-30', 'pointer-events-none');
+          break;
+        }
+      }
+
+      state.wordOrderSequence.forEach((w, idx) => {
+        const item = document.createElement('span');
+        item.className = "px-3 py-1.5 bg-brandDarkBlue text-white font-bold rounded-lg cursor-pointer flex items-center gap-1.5 border border-black";
+        item.innerText = w;
+        item.onclick = () => {
+          state.wordOrderSequence.splice(idx, 1);
+          redrawWordSequence(w);
+        };
+        resultContainer.appendChild(item);
+      });
+    }
+
+
+    // =========================================================================
+    // 5. EVALUATION GAME LOGIC
+    // =========================================================================
+    function checkSelectedAnswer() {
+      const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
+      const levelQuestions = sec.levels[state.activeLevel] || [];
+      const q = levelQuestions[state.activeQuestionIdx];
+
+      let isCorrect = false;
+
+      // Evaluation depending on question design types
+      if (q.type === 'mcq' || q.type === 'tf' || q.type === 'cate') {
+        isCorrect = (state.selectedAnswer === q.answer);
+      } else if (q.type === 'fill') {
+        isCorrect = (state.fillInAnswer.trim().toLowerCase() === q.answer.toLowerCase());
+      } else if (q.type === 'order') {
+        // String comparison checking
+        const formedStr = state.wordOrderSequence.join(" ").replace(/\s*([,.?!])\s*/g, '$1');
+        const formattedAnswer = q.answer.replace(/\s*([,.?!])\s*/g, '$1');
+        isCorrect = (formedStr.toLowerCase() === formattedAnswer.toLowerCase());
+      }
+
+      // Display results alert box
+      if (isCorrect) {
+        playSound('correct');
+        state.score += 10;
+        showCustomAlert(
+          "🎉 Excellent! Great job!", 
+          `Congratulations! You've gained +10 points. Keep it up!`, 
+          "NEXT QUESTION", 
+          true
+        );
+      } else {
+        playSound('incorrect');
+        showCustomAlert(
+          "😢 Try Again!", 
+          `Explanation: The correct answer was "${q.answer}". Read carefully and memorize!`, 
+          "GOT IT", 
+          false
+        );
+      }
+    }
+
+    // Modal Manager
+    function showCustomAlert(title, desc, actionTxt, isCorrect) {
+      const alertBox = document.getElementById('custom-alert');
+      const emoji = document.getElementById('alert-emoji');
+      const titleEl = document.getElementById('alert-title');
+      const descEl = document.getElementById('alert-desc');
+      const actionBtn = document.getElementById('alert-action');
+
+      emoji.innerText = isCorrect ? "🎉" : "💡";
+      titleEl.innerText = title;
+      titleEl.className = `font-title text-2xl font-black mb-2 ${isCorrect ? 'text-green-600' : 'text-brandOrange'}`;
+      descEl.innerText = desc;
+      actionBtn.innerText = actionTxt;
+
+      alertBox.classList.remove('hidden');
+    }
+
+    function closeAlert() {
+      document.getElementById('custom-alert').classList.add('hidden');
+      proceedToNextStep();
+    }
+
+    // Determine and trigger state step progression
+    function proceedToNextStep() {
+      const sec = UNIT1_SECTIONS.find(s => s.id === state.activeSectionId);
+      const levelQuestions = sec.levels[state.activeLevel] || [];
+
+      // Check if more questions exist inside active level
+      if (state.activeQuestionIdx < levelQuestions.length - 1) {
+        state.activeQuestionIdx++;
+        updateHeaderUI();
+        renderCurrentQuestion();
+      } else {
+        // Level Complete Trigger!
+        completeActiveLevel();
+      }
+    }
+
+    function completeActiveLevel() {
+      playSound('levelUp');
+      const levelKey = `${state.activeSectionId}-lvl${state.activeLevel}`;
+      
+      // Add Points for Level completion
+      let bonusMsg = "Congratulations!";
+      if (!state.completedLevels[levelKey]) {
+        state.completedLevels[levelKey] = true;
+        state.score += 50; // Level Clear Bonus Points
+        bonusMsg = "You've successfully completed this level and earned a heavy +50 Bonus points!";
+      }
+
+      saveState();
+      updateHeaderUI();
+
+      // Check if all three levels of the section are completed
+      const allLevelsDone = 
+        state.completedLevels[`${state.activeSectionId}-lvl1`] && 
+        state.completedLevels[`${state.activeSectionId}-lvl2`] && 
+        state.completedLevels[`${state.activeSectionId}-lvl3`];
+
+      if (allLevelsDone && !state.completedSections[state.activeSectionId]) {
+        // Complete the section entirely
+        state.completedSections[state.activeSectionId] = true;
+        state.score += 100; // Section Clear Mega Bonus
+        saveState();
+        updateHeaderUI();
+
+        showCustomAlert(
+          "🏆 SECTION COMPLETED! 🏆",
+          `Amazing! You have fully mastered "${state.activeSectionId.toUpperCase().replace(/-/g, ' ')}" across all Bloom's taxonomy milestones! Earned +100 Quest Bonus points!`,
+          "RETURN TO DASHBOARD",
+          true
+        );
+        // Overwrite the overlay target behavior
+        document.getElementById('alert-action').onclick = () => {
+          document.getElementById('custom-alert').classList.add('hidden');
+          // Reset default click trigger
+          document.getElementById('alert-action').setAttribute('onclick', 'closeAlert()');
+          backToDashboard();
+        };
+      } else {
+        // Just standard level completion modal
+        showCustomAlert(
+          "🔥 Level Complete!",
+          `${bonusMsg} Unlock next levels of Bloom's Taxonomy on the course path!`,
+          "NEXT QUEST LEVEL",
+          true
+        );
+        // Override overlay target to progress up level
+        document.getElementById('alert-action').onclick = () => {
+          document.getElementById('custom-alert').classList.add('hidden');
+          document.getElementById('alert-action').setAttribute('onclick', 'closeAlert()');
+          
+          if (state.activeLevel < 3) {
+            switchLevel(state.activeLevel + 1);
+          } else {
+            backToDashboard();
+          }
+        };
+      }
+    }
+
+
+    // =========================================================================
+    // 6. INITIALIZATION & SETUP
+    // =========================================================================
+    window.onload = function() {
+      loadState();
+      updateHeaderUI();
+      renderDashboard();
+    };
+  </script>
+</body>
+</html>
